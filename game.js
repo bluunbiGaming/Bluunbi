@@ -394,21 +394,7 @@ function buildPersonalHQ(){
  reactorInner=new THREE.Mesh(new THREE.SphereGeometry(1.48,32,24),new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:.82}));reactorInner.position.copy(reactorCore.position);hq.add(reactorInner);
  reactorGlow=new THREE.Mesh(new THREE.SphereGeometry(5.7,32,24),new THREE.MeshBasicMaterial({color:reactorColors[0],transparent:true,opacity:.19,blending:THREE.AdditiveBlending,depthWrite:false}));reactorGlow.position.copy(reactorCore.position);hq.add(reactorGlow);
  reactorLight=new THREE.PointLight(reactorColors[0],13,125);reactorLight.position.copy(reactorCore.position);hq.add(reactorLight);
- // Four grand side chapels keep the existing HQ functions: armory, engineering, training and command.
- function wing(x,z,title,accent){
-  const group=new THREE.Group();group.position.set(x,0,z);hq.add(group);box(54,.7,48,0,.2,0,dark,group);
-  for(const [px,pz] of [[-24,-21],[24,-21],[-24,21],[24,21]])box(1.8,14,1.8,px,7,pz,lightStone,group);
-  box(54,1,1,0,8,-24,gold,group);box(54,1,1,0,8,24,gold,group);
-  const signMat=mat(accent,.4,.5,accent);box(26,5,.7,0,11,-23,signMat,group);
-  const canvas=document.createElement("canvas");canvas.width=512;canvas.height=128;const ctx=canvas.getContext("2d");ctx.fillStyle="#211b16";ctx.fillRect(0,0,512,128);ctx.fillStyle="#fff4d7";ctx.font="bold 42px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(title,256,64);
-  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(22,5),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,11.2,-23.5);group.add(sign);
- }
- wing(-65,-65,"ARMORY",0x3677a6);wing(65,-65,"ENGINEERING",0x278c91);wing(-65,65,"TRAINING",0x688b54);wing(65,65,"COMMAND",0x99743c);
- // Castle dais, broad stair approaches and decorative standards around the reactor court.
- box(52,2,52,0,1,-2,darkStone);box(46,1.2,46,0,2.5,-2,lightStone);
- for(let i=0;i<5;i++){box(36-i*3,.65,5,0,3.1+i*.65,25+i*4,gold);}
- for(let i=0;i<8;i++){const x=-84+i*24;box(1,12,1,x,6,-91,gold);box(4,1.5,2,x,11,-91,darkStone);}
- for(let i=0;i<4;i++){const x=-78+i*52;box(13,18,1,x,9,87,glass);box(13,1,.6,x,18,86.4,gold);}
+ // Open meadow lighting: no castle structures or side wings remain.
  const ambient=new THREE.HemisphereLight(0xfff1d5,0x6c6559,1.05);hq.add(ambient);
  const fill=new THREE.DirectionalLight(0xffe7b8,1.65);fill.position.set(-45,75,35);hq.add(fill);
  hq.userData.bounds={halfX:150,halfZ:150};updatePersonalReactor();return hq;
