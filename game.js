@@ -358,61 +358,83 @@ function updatePersonalReactor(){
  if(button){button.disabled=personalReactorLevel>=5;button.textContent=personalReactorLevel>=5?"MAX LEVEL REACHED":"UPGRADE REACTOR";}
 }
 function buildPersonalHQ(){
- const hq=new THREE.Group();hq.name="Personal Reactor Headquarters";
+ const hq=new THREE.Group();hq.name="Personal Reactor Headquarters · Grand Castle";
  const mat=(c,r=.7,m=.15,e=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,emissiveIntensity:e?.8:0});
- const floorMat=mat(0x253441,.82,.32),wallMat=mat(0x354653,.78,.42),rockMat=mat(0x343b43,.98,.08),ceilingMat=mat(0x202a34,.92,.18),dark=mat(0x101a24,.6,.48),trim=mat(0x3b8499,.35,.62,0x103b4b),glass=mat(0x37758b,.24,.55,0x123b4c),gold=mat(0xa98543,.36,.62,0x49300e);
+ const floorMat=mat(0x8a7963,.86,.12),stone=mat(0x8b8170,.96,.05),lightStone=mat(0xb5a58a,.9,.04),darkStone=mat(0x51483e,.92,.08),dark=mat(0x302c29,.65,.25),trim=mat(0xc49a54,.38,.55,0x4a2d0d),gold=mat(0xd9b66e,.3,.55,0x8a5a18),glass=mat(0x7bc5d4,.2,.3,0x164a55);
  const box=(w,h,d,x,y,z,m,parent=hq)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;};
- box(220,.8,220,0,-.55,0,floorMat);
- for(let x=-100;x<=100;x+=20)box(.045,.025,210,x,-.12,0,trim);
- for(let z=-100;z<=100;z+=20)box(210,.025,.045,0,-.11,z,trim);
- // 66-unit-tall reinforced glass cube surrounded by deep ocean.
-  const hqHeight=66,wallMid=hqHeight/2,roofY=hqHeight+.4;
-  const glassShell=new THREE.MeshPhysicalMaterial({color:0x5ac9dc,metalness:.12,roughness:.12,transparent:true,opacity:.2,transmission:.18,thickness:1.2,ior:1.33,side:THREE.DoubleSide,depthWrite:false});
-  const glassGlow=mat(0x2ac7df,.2,.5,0x087a91);
-  for(const x of [-110,110]){box(2.2,hqHeight,220,x,wallMid,0,glassShell);for(const z of [-110,-55,0,55,110])box(1.5,hqHeight,1.5,x,wallMid,z,glassGlow);}
-  for(const z of [-110,110]){box(220,hqHeight,2.2,0,wallMid,z,glassShell);for(const x of [-110,-55,0,55,110])box(1.5,hqHeight,1.5,x,wallMid,z,glassGlow);}
-  for(const x of [-108,108])for(const z of [-108,108]){box(5,hqHeight+3,5,x,wallMid,z,rockMat);box(7,1,7,x,roofY,z,gold);}
-  box(220,2.4,220,0,roofY,0,glassShell);
-  for(const x of [-90,-45,0,45,90])box(1.2,1.2,220,x,roofY,0,glassGlow);
-  for(const z of [-90,-45,0,45,90])box(220,1.2,1.2,0,roofY,z,glassGlow);
-  // Animated caustic light patterns ripple across the floor and glass roof.
-  const cc=document.createElement("canvas");cc.width=256;cc.height=256;const cx=cc.getContext("2d");cx.strokeStyle="rgba(115,239,245,.72)";cx.lineWidth=2;
-  for(let n=0;n<22;n++){cx.beginPath();const yy=n*13;cx.moveTo(0,yy);for(let xx=0;xx<=256;xx+=16)cx.lineTo(xx,yy+Math.sin(xx*.045+n*.7)*8+Math.sin(xx*.018+n)*5);cx.stroke();}
-  const ct=new THREE.CanvasTexture(cc);ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.repeat.set(5,5);
-  const cm=new THREE.MeshBasicMaterial({map:ct,color:0x8ceef1,transparent:true,opacity:.17,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-  const cf=new THREE.Mesh(new THREE.PlaneGeometry(212,212),cm);cf.rotation.x=-Math.PI/2;cf.position.y=.035;hq.add(cf);
-  const cr=new THREE.Mesh(new THREE.PlaneGeometry(212,212),cm);cr.rotation.x=Math.PI/2;cr.position.y=roofY-1.25;hq.add(cr);hq.userData.causticTexture=ct;
-  for(const x of [-78,78])for(const z of [-78,78]){const beam=new THREE.SpotLight(0x65dce9,3.2,115,Math.PI/3,.65,1.5);beam.position.set(x,roofY-3,z);beam.target.position.set(x,0,z);hq.add(beam,beam.target);const glow=new THREE.PointLight(0x67c9ed,1.8,48);glow.position.set(x,roofY-8,z);hq.add(glow);}
-  // Schools of fish plus enormous whale, shark and manta silhouettes beyond the glass.
-  const swimmers=[];
-  function fishAt(x,y,z,scale,color,speed,turn=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=turn;const m=new THREE.MeshStandardMaterial({color,roughness:.5});const b=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),m);b.scale.set(1.65,.62,.48);g.add(b);const tail=new THREE.Mesh(new THREE.ConeGeometry(.58,.9,3),m);tail.rotation.z=-Math.PI/2;tail.position.x=-1.85;g.add(tail);const fin=new THREE.Mesh(new THREE.ConeGeometry(.34,.8,3),m);fin.rotation.z=Math.PI;fin.position.set(.05,.62,0);g.add(fin);g.scale.setScalar(scale);hq.add(g);swimmers.push({obj:g,x,y,z,speed,phase:Math.random()*6.28,range:8+Math.random()*16,turn});}
-  for(let i=0;i<48;i++){const side=i%4,edge=side===0?1:side===1?-1:0;const x=side<2?edge*(122+Math.random()*72):(Math.random()-.5)*310;const z=side>=2?edge*(122+Math.random()*72):(Math.random()-.5)*310;fishAt(x,5+Math.random()*55,z,.55+Math.random()*.85,[0x39b8c8,0xf0b75c,0x7acb9b,0xb5d9ed,0xe77f62][i%5],.35+Math.random()*.45,side%2?Math.PI:0);}
-  function seaGiant(x,y,z,scale,color){const g=new THREE.Group();g.position.set(x,y,z);const m=new THREE.MeshStandardMaterial({color,roughness:.72});const b=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),m);b.scale.set(8,3.2,2.7);g.add(b);const fin=new THREE.Mesh(new THREE.ConeGeometry(2.5,7,3),m);fin.position.set(-7,-.8,0);fin.rotation.z=-Math.PI/2;g.add(fin);g.scale.setScalar(scale);hq.add(g);swimmers.push({obj:g,x,y,z,speed:.18,phase:Math.random()*6.28,range:25,giant:true});}
-  seaGiant(145,36,-155,1.25,0x315f70);seaGiant(-155,23,125,1.05,0x496d78);seaGiant(135,53,155,1.15,0x416b7a);
-  hq.userData.swimmers=swimmers;
- // The reactor is a free-floating miniature sun: no pedestal, cage, rings, cables, or attached machinery.
+ box(220,1.4,220,0,-.7,0,floorMat);
+ // Broad stone floor slabs and warm brass inlay define the enormous castle hall.
+ for(let x=-100;x<=100;x+=20)box(.16,.035,210,x,.04,0,trim);
+ for(let z=-100;z<=100;z+=20)box(210,.035,.16,0,.045,z,trim);
+ const hqHeight=66,wallMid=hqHeight/2,roofY=78;
+ for(const x of [-110,110])box(7,hqHeight,220,x,wallMid,0,stone);
+ for(const z of [-110,110])box(220,hqHeight,7,0,wallMid,z,stone);
+ // Heavy corner towers and layered battlements make the room feel carved into a monumental castle.
+ for(const x of [-104,104])for(const z of [-104,104]){
+  box(15,72,15,x,36,z,darkStone);box(17,3,17,x,72,z,lightStone);
+  for(let k=-1;k<=1;k++)for(let j=-1;j<=1;j++)if(Math.abs(k)+Math.abs(j)>0)box(3,5,3,x+k*5,76,z+j*5,gold);
+ }
+ // Repeating ribbed vaulted ceiling arches span the hall.
+ for(let z=-88;z<=88;z+=44){
+  const points=[new THREE.Vector3(-101,3,z),new THREE.Vector3(-98,34,z),new THREE.Vector3(-76,61,z),new THREE.Vector3(-42,74,z),new THREE.Vector3(0,77,z),new THREE.Vector3(42,74,z),new THREE.Vector3(76,61,z),new THREE.Vector3(98,34,z),new THREE.Vector3(101,3,z)];
+  const curve=new THREE.CatmullRomCurve3(points);const arch=new THREE.Mesh(new THREE.TubeGeometry(curve,48,2.5,8,false),lightStone);hq.add(arch);
+ }
+ // Tall pointed stained-glass windows bring in bright daytime color along all four walls.
+ const windowColors=[0x6bb8d2,0xe2b45e,0x8eaf83,0xb77d70,0x8b9fd0];
+ function windowBay(x,y,z,rot,color){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;hq.add(g);
+  const frame=mat(0x4a4035,.72,.18),pane=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.58,side:THREE.DoubleSide});
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(13,25),pane);p.position.y=0;g.add(p);
+  const left=box(.9,26,.9,-7,0,0,frame,g),right=box(.9,26,.9,7,0,0,frame,g);
+  box(15,1,1,0,-13,0,gold,g);box(15,1,1,0,13,0,gold,g);
+  const point=new THREE.Mesh(new THREE.ConeGeometry(7.5,10,4),pane);point.position.set(0,17,0);point.rotation.y=Math.PI/4;g.add(point);
+  for(const q of [-3.5,3.5])box(.45,24,.45,q,0,.45,gold,g);
+  const sun=new THREE.PointLight(color,1.25,46);sun.position.set(0,0,7);g.add(sun);
+ }
+ for(let i=0;i<5;i++){const p=-82+i*41;windowBay(p,40,-105,0,windowColors[i]);windowBay(p,40,105,Math.PI,windowColors[(i+2)%5]);windowBay(-105,40,p,Math.PI/2,windowColors[(i+1)%5]);windowBay(105,40,p,-Math.PI/2,windowColors[(i+3)%5]);}
+ // Tall columns, carved capitals, banners, torches and warm beacon lights line the nave.
+ for(const x of [-82,82])for(let z=-82;z<=82;z+=41){
+  box(7,62,7,x,31,z,darkStone);box(11,3,11,x,62,z,lightStone);box(9,2,9,x,3,z,gold);
+  box(2,17,.5,x,47,z+(z<0?4:-4),mat(0x8d3028,.7,.1,0x42100a));
+  const torch=new THREE.PointLight(0xffc16a,2.1,42);torch.position.set(x,56,z);hq.add(torch);
+ }
+ // Animated daylight caustic pattern is repurposed as soft sunlight shimmering across polished stone.
+ const cc=document.createElement("canvas");cc.width=256;cc.height=256;const cx=cc.getContext("2d");cx.strokeStyle="rgba(255,224,160,.55)";cx.lineWidth=2;
+ for(let n=0;n<22;n++){cx.beginPath();const yy=n*13;cx.moveTo(0,yy);for(let xx=0;xx<=256;xx+=16)cx.lineTo(xx,yy+Math.sin(xx*.045+n*.7)*8+Math.sin(xx*.018+n)*5);cx.stroke();}
+ const ct=new THREE.CanvasTexture(cc);ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.repeat.set(5,5);
+ const cm=new THREE.MeshBasicMaterial({map:ct,color:0xffe6ad,transparent:true,opacity:.105,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ const cf=new THREE.Mesh(new THREE.PlaneGeometry(212,212),cm);cf.rotation.x=-Math.PI/2;cf.position.y=.065;hq.add(cf);hq.userData.causticTexture=ct;
+ // Subtle sun shafts from the stained glass, plus a high bright skylight glow.
+ for(const x of [-78,78])for(const z of [-78,78]){const beam=new THREE.SpotLight(0xffdf9a,2.5,115,Math.PI/4,.72,1.4);beam.position.set(x,roofY-3,z);beam.target.position.set(x*.45,0,z*.45);hq.add(beam,beam.target);const glow=new THREE.PointLight(0xffd58a,1.35,55);glow.position.set(x,roofY-8,z);hq.add(glow);}
+ const skylightMat=new THREE.MeshPhysicalMaterial({color:0xb8dce8,transparent:true,opacity:.32,roughness:.18,metalness:.05,transmission:.12,side:THREE.DoubleSide});
+ box(150,2,150,0,roofY,0,skylightMat);
+ for(const x of [-75,-25,25,75])box(1.4,1.5,150,x,roofY,0,gold);
+ for(const z of [-75,-25,25,75])box(150,1.5,1.4,0,roofY,z,gold);
+ // Empty swimmer list is retained for the shared animation loop; this is now a castle, not an aquarium.
+ hq.userData.swimmers=[];
+ // The reactor remains a free-floating centerpiece beneath the vaulted roof.
  reactorCore=new THREE.Mesh(new THREE.SphereGeometry(3.35,48,32),new THREE.MeshStandardMaterial({color:reactorColors[0],roughness:.22,metalness:.08,emissive:reactorColors[0],emissiveIntensity:2.35,transparent:true,opacity:.78,depthWrite:false}));
  reactorCore.position.set(0,29,0);hq.add(reactorCore);
- reactorInner=new THREE.Mesh(new THREE.SphereGeometry(1.48,32,24),new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:.82}));
- reactorInner.position.copy(reactorCore.position);hq.add(reactorInner);
- reactorGlow=new THREE.Mesh(new THREE.SphereGeometry(5.7,32,24),new THREE.MeshBasicMaterial({color:reactorColors[0],transparent:true,opacity:.19,blending:THREE.AdditiveBlending,depthWrite:false}));
- reactorGlow.position.copy(reactorCore.position);hq.add(reactorGlow);
+ reactorInner=new THREE.Mesh(new THREE.SphereGeometry(1.48,32,24),new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:.82}));reactorInner.position.copy(reactorCore.position);hq.add(reactorInner);
+ reactorGlow=new THREE.Mesh(new THREE.SphereGeometry(5.7,32,24),new THREE.MeshBasicMaterial({color:reactorColors[0],transparent:true,opacity:.19,blending:THREE.AdditiveBlending,depthWrite:false}));reactorGlow.position.copy(reactorCore.position);hq.add(reactorGlow);
  reactorLight=new THREE.PointLight(reactorColors[0],13,125);reactorLight.position.copy(reactorCore.position);hq.add(reactorLight);
+ // Four grand side chapels keep the existing HQ functions: armory, engineering, training and command.
  function wing(x,z,title,accent){
-  const group=new THREE.Group();group.position.set(x,0,z);hq.add(group);
-  box(54,.7,48,0,.2,0,dark,group);
-  for(const [px,pz] of [[-24,-21],[24,-21],[-24,21],[24,21]])box(1.8,12,1.8,px,6,pz,wallMat,group);
-  box(54,1,1,0,7,-24,trim,group);box(54,1,1,0,7,24,trim,group);
-  const signMat=mat(accent,.4,.5,accent);
-  box(26,5,.7,0,10,-23,signMat,group);
-  const canvas=document.createElement("canvas");canvas.width=512;canvas.height=128;const ctx=canvas.getContext("2d");ctx.fillStyle="#08131d";ctx.fillRect(0,0,512,128);ctx.fillStyle="#fff";ctx.font="bold 42px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(title,256,64);
-  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(22,5),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,10.2,-23.5);group.add(sign);
+  const group=new THREE.Group();group.position.set(x,0,z);hq.add(group);box(54,.7,48,0,.2,0,dark,group);
+  for(const [px,pz] of [[-24,-21],[24,-21],[-24,21],[24,21]])box(1.8,14,1.8,px,7,pz,lightStone,group);
+  box(54,1,1,0,8,-24,gold,group);box(54,1,1,0,8,24,gold,group);
+  const signMat=mat(accent,.4,.5,accent);box(26,5,.7,0,11,-23,signMat,group);
+  const canvas=document.createElement("canvas");canvas.width=512;canvas.height=128;const ctx=canvas.getContext("2d");ctx.fillStyle="#211b16";ctx.fillRect(0,0,512,128);ctx.fillStyle="#fff4d7";ctx.font="bold 42px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(title,256,64);
+  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(22,5),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,11.2,-23.5);group.add(sign);
  }
  wing(-65,-65,"ARMORY",0x3677a6);wing(65,-65,"ENGINEERING",0x278c91);wing(-65,65,"TRAINING",0x688b54);wing(65,65,"COMMAND",0x99743c);
- for(let i=0;i<6;i++){const x=-86+i*8;box(.7,6,.7,x,3,-88,gold);box(5,1,2,x,5.2,-88,dark);}
- for(let i=0;i<3;i++){const x=-78+i*12;box(1,5,.7,x,2.5,87,trim);const target=new THREE.Mesh(new THREE.TorusGeometry(1.6,.18,8,24),gold);target.position.set(x,5.5,87);hq.add(target);}
- for(let i=0;i<3;i++){box(12,7,.5,48+i*14,8,42,glass);box(8,.18,.15,48+i*14,9,41.65,trim);}
+ // Castle dais, broad stair approaches and decorative standards around the reactor court.
+ box(52,2,52,0,1,-2,darkStone);box(46,1.2,46,0,2.5,-2,lightStone);
+ for(let i=0;i<5;i++){box(36-i*3,.65,5,0,3.1+i*.65,25+i*4,gold);}
+ for(let i=0;i<8;i++){const x=-84+i*24;box(1,12,1,x,6,-91,gold);box(4,1.5,2,x,11,-91,darkStone);}
+ for(let i=0;i<4;i++){const x=-78+i*52;box(13,18,1,x,9,87,glass);box(13,1,.6,x,18,86.4,gold);}
+ const ambient=new THREE.HemisphereLight(0xfff1d5,0x6c6559,1.05);hq.add(ambient);
+ const fill=new THREE.DirectionalLight(0xffe7b8,1.65);fill.position.set(-45,75,35);hq.add(fill);
  hq.userData.bounds={halfX:110,halfZ:110};updatePersonalReactor();return hq;
 }
 function ensurePersonalHQ(){if(!personalHQGroup){personalHQGroup=buildPersonalHQ();scene.add(personalHQGroup);personalHQGroup.visible=false;}return personalHQGroup;}
@@ -755,7 +777,7 @@ function teleportToStage(index){
  if(warmupActive)return;
  warmupRoom.visible=false;
  if(index!==-1&&index!==-6&&(index<0||index>=bossStages.length))return;
- const isRange=index===-1,isPersonalHQ=index===-6;scene.fog=isPersonalHQ?new THREE.FogExp2(0x073d49,.0085):defaultSceneFog;scene.background.set(isPersonalHQ?0x0a4650:0x03070c);
+ const isRange=index===-1,isPersonalHQ=index===-6;scene.fog=isPersonalHQ?new THREE.FogExp2(0xd9e4e8,.0018):defaultSceneFog;scene.background.set(isPersonalHQ?0xb8d6e6:0x03070c);
  if(isPersonalHQ)ensurePersonalHQ();
  activeStage=index;
  if(index>=0)buildEnemyRosterModels();
