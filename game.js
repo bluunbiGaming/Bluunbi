@@ -1505,8 +1505,11 @@ function finishWarmupRoom(){
   rosterGroups.forEach(group=>group.forEach(enemy=>enemy.visible=false));
   armyLineupGroups.forEach(group=>group.forEach(enemy=>enemy.visible=false));
   powerPickupObjects.forEach(g=>g.visible=false);
+  const finalPercent=document.querySelector("#warmupPercent"),finalProgress=document.querySelector("#warmupProgress"),finalStatus=document.querySelector("#warmupStatus");
+  if(finalPercent)finalPercent.textContent="100%";if(finalProgress)finalProgress.style.width="100%";if(finalStatus)finalStatus.textContent="Entering My Personal Reactor HQ…";
   warmupHud.classList.add("warmup-done");setTimeout(()=>warmupHud.remove(),420);
-  hint.textContent="GAME: BLUUNBI · LOADING ROOM";
+  // Loading Room remains the startup world; enter the personal HQ after startup completes.
+  teleportToStage(-6);
 }
 function updateWarmupRoom(now){
  if(!warmupActive)return;
@@ -1550,7 +1553,7 @@ function updateWarmupRoom(now){
   {done:warmupSceneReady,label:"Loading Room shaders compiled"}
  ];
  const completed=milestones.filter(item=>item.done).length;
- const loaded=Math.round(completed/milestones.length*100);
+ const loaded=Math.min(99,Math.round(completed/milestones.length*100)); // Reserve 100% for actual startup completion.
  const next=milestones.find(item=>!item.done);
  if(percent&&percent.textContent!==loaded+"%")percent.textContent=loaded+"%";
  if(progress)progress.style.width=loaded+"%";
