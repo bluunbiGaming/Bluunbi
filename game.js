@@ -365,7 +365,7 @@ function buildPersonalHQ(){
  const valleyMat=mat(0x477c3b,.98,.01),meadowMat=mat(0x6fa64b,.96,.01),grassLight=mat(0x9bc96a,.98,0),iceMat=mat(0xe7f4fa,.82,.05),rockMat=mat(0x526779,.94,.08),waterMat=new THREE.MeshPhysicalMaterial({color:0x46c8d4,roughness:.12,metalness:.18,transparent:true,opacity:.82});
  const valley=new THREE.Mesh(new THREE.CircleGeometry(390,128),valleyMat);valley.rotation.x=-Math.PI/2;valley.position.y=-1.55;hq.add(valley);
  for(let i=0;i<(mobilePerformanceMode?28:46);i++){const a=i*2.399,r=145+(i%7)*25,x=Math.cos(a)*r,z=Math.sin(a)*r;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),i%3?meadowMat:valleyMat);hill.position.set(x,-2.1,z);hill.scale.set(24+(i%4)*5,2.2+(i%3),18+(i%5)*4);hq.add(hill);}
- for(let i=0;i<(mobilePerformanceMode?55:100);i++){const a=i*2.399,r=125+(i%11)*13,x=Math.cos(a)*r,z=Math.sin(a)*r;const patch=new THREE.Mesh(new THREE.CircleGeometry(2.2+(i%4)*.55,7),i%3?grassLight:meadowMat);patch.rotation.x=-Math.PI/2;patch.position.set(x,-.805,z);hq.add(patch);}
+ for(let i=0;i<(mobilePerformanceMode?55:100);i++){const a=i*2.399,r=125+(i%11)*13,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<171&&Math.abs(z)<161)continue;const patch=new THREE.Mesh(new THREE.CircleGeometry(2.2+(i%4)*.55,7),i%3?grassLight:meadowMat);patch.rotation.x=-Math.PI/2;patch.position.set(x,-.805,z);hq.add(patch);}
  const lake=new THREE.Mesh(new THREE.CircleGeometry(34,64),waterMat);lake.rotation.x=-Math.PI/2;lake.position.set(178,-1.12,18);hq.add(lake);
  const lakeRim=new THREE.Mesh(new THREE.TorusGeometry(34,.8,8,80),grassLight);lakeRim.rotation.x=Math.PI/2;lakeRim.position.set(178,-.92,18);hq.add(lakeRim);
  const pineMat=mat(0x24583a,.94,.02),pineTip=mat(0x39784a,.94,.01),trunkMat=mat(0x61452d,.96,0);
@@ -391,7 +391,7 @@ function buildPersonalHQ(){
 
  // FULL-SHIP SHOWCASE: remove the summit completely and give the mothership open sky around its entire silhouette.
  // The ship is twice its previous size and set farther from the player so the nose, hull, engines and bridge all fit in view.
- const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,47,-300);ship.rotation.set(0,Math.PI,Math.PI/2);
+ const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,7,-300);ship.rotation.set(0,Math.PI,0);
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  sb(92,12,178,0,0,0,hull);sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
@@ -399,9 +399,15 @@ function buildPersonalHQ(){
  const prow=new THREE.Mesh(new THREE.ConeGeometry(43,92,4),hull);prow.rotation.x=Math.PI/2;prow.position.set(0,3,-132);prow.scale.set(1,.55,1);ship.add(prow);
  for(const side of [-1,1]){sb(24,7,112,side*53,-1,18,hull);sb(15,4,90,side*55,4,20,hullLight);sb(8,2,105,side*55,8,20,shipGlow);const engine=new THREE.Mesh(new THREE.CylinderGeometry(5.5,7,18,16),darkHull);engine.rotation.x=Math.PI/2;engine.position.set(side*24,-1,94);ship.add(engine);const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(4.2,5.2,20,16),new THREE.MeshBasicMaterial({color:0x39dfff,transparent:true,opacity:.72}));exhaust.rotation.x=Math.PI/2;exhaust.position.set(side*24,-1,108);ship.add(exhaust);const glow=new THREE.PointLight(0x39dfff,3.2,75);glow.position.set(side*24,-1,115);ship.add(glow);}
  for(let i=0;i<9;i++)sb(1.1,1.4,112,-35+i*8,7,14,shipGlow);
+ // SIDE WINDOWS: bright horizontal window strip on both visible hull sides; keep the ship upright.
+ for(const side of [-1,1])for(let i=0;i<13;i++){const windowPane=new THREE.Mesh(new THREE.BoxGeometry(.7,2.6,8),shipGlow);windowPane.position.set(side*46,3,-58+i*9);ship.add(windowPane);}
+ // KEEP-OUT BARRIER: low perimeter rails around the grounded ship keep players off its hull while leaving the side windows visible.
+ const shipBarrierMat=mat(0x263d4c,.38,.72,0x08283a),shipBarrierGlow=mat(0x39c9ed,.24,.55,0x087a9c);
+ for(const x of [-72,72]){for(let z=-410;z<=-190;z+=22){const post=new THREE.Mesh(new THREE.BoxGeometry(.7,3.2,.7),shipBarrierMat);post.position.set(x,1.6,z);hq.add(post);}for(const y of [1,2.8]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.55,.28,220),y>2?shipBarrierGlow:shipBarrierMat);rail.position.set(x,y,-300);hq.add(rail);}}
+ for(const z of [-410,-190])for(const y of [1,2.8]){const rail=new THREE.Mesh(new THREE.BoxGeometry(144,.28,.55),y>2?shipBarrierGlow:shipBarrierMat);rail.position.set(0,y,z);hq.add(rail);}
  for(const side of [-1,1]){const fin=new THREE.Mesh(new THREE.ConeGeometry(18,65,4),hullLight);fin.rotation.z=side*.35;fin.position.set(side*43,13,64);ship.add(fin);const nav=new THREE.PointLight(side>0?0x3ecfff:0xff5d67,2.2,42);nav.position.set(side*65,5,48);ship.add(nav);}
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(30,5,26),shipGlow);bridge.position.set(0,28,-34);ship.add(bridge);
- ship.scale.setScalar(1.05);hq.add(ship);hq.userData.mothership=ship;
+ ship.scale.setScalar(1.3);hq.add(ship);hq.userData.mothership=ship;
  // Expanded bike service bay with illuminated pad, canopy, signage and a detailed reactor-runner bike.
  const bikeBay=new THREE.Group();bikeBay.name="BLUUNBI Bike Service Station";bikeBay.position.set(48,0,34);hq.add(bikeBay);
  const bayFloor=mat(0x182d39,.42,.62),bayEdge=mat(0x37d8ef,.22,.52,0x0786a6),bikeDark=mat(0x101820,.42,.45);
