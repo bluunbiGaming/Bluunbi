@@ -1472,7 +1472,7 @@ function addWarmGoldStep(stepIndex){
 renderer.shadowMap.enabled=!mobilePerformanceMode;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene.add(warmupRoom);
 const warmupHud=document.createElement("div");warmupHud.id="warmupLoadingHud";
-warmupHud.innerHTML='<div class="warmup-title">LOADING</div><div class="warmup-count"><span id="warmupPercent">0%</span><small>LOADING</small></div><div class="warmup-track"><i id="warmupProgress"></i></div>';
+warmupHud.innerHTML='<div class="warmup-title">BLUUNBI STARTUP</div><div class="warmup-count"><span id="warmupPercent">0%</span><small>READY</small></div><div class="warmup-track"><i id="warmupProgress"></i></div><div class="warmup-status" id="warmupStatus">Preparing 3D Loading Room…</div>';
 document.body.appendChild(warmupHud);
 const warmupHudStyle=document.createElement("style");
 warmupHudStyle.textContent="#warmupLoadingHud{position:fixed;z-index:145;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(155px,36vw);padding:5px 8px 5px;border:1px solid #48d7f0aa;border-radius:12px;background:linear-gradient(145deg,#061522ed,#0a2638e8);box-shadow:0 0 18px #00bce955,inset 0 0 12px #2ac9f322;color:#f2fbff;text-align:center;font-family:Arial,sans-serif;pointer-events:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .35s ease,transform .35s ease}#warmupLoadingHud .warmup-title{font-size:10px;font-weight:900;letter-spacing:2.4px;color:#ffd700;text-shadow:0 0 8px #d99b00}#warmupLoadingHud .warmup-count{display:flex;align-items:baseline;justify-content:center;gap:5px;margin:1px 0 3px}#warmupLoadingHud #warmupPercent{font-size:19px;line-height:1;font-weight:900;text-shadow:0 0 9px #42dfff}#warmupLoadingHud .warmup-count small{font-size:7px;letter-spacing:1.4px;color:#b9d9e5}#warmupLoadingHud .warmup-track{height:3px;border-radius:9px;background:#19384a;overflow:hidden}#warmupLoadingHud .warmup-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#25bfe8,#ffe09a);box-shadow:0 0 8px #25cfff;transition:width .15s linear}#warmupLoadingHud .warmup-status{margin-top:5px;font-size:7px;letter-spacing:1.1px;color:#9ab9c8}#warmupLoadingHud.warmup-done{opacity:0;transform:translate(-50%,-12px)}";
@@ -1540,11 +1540,22 @@ function updateWarmupRoom(now){
  if(elapsed>=20000&&elapsed<30000){setSkyBeam(true);player.position.y=THREE.MathUtils.clamp((elapsed-20000)/10000*6,0,6);}else if(elapsed<20000){setSkyBeam(false);player.position.y=0;}
  const percent=document.querySelector("#warmupPercent");
  const progress=document.querySelector("#warmupProgress");
- const loaded=Math.min(100,Math.floor(elapsed/30000*100));
+ const status=document.querySelector("#warmupStatus");
+ // Progress advances when real startup milestones are ready, not simply because time passed.
+ const milestones=[
+  {done:!!sceneRoot.querySelector("canvas"),label:"3D renderer initialized"},
+  {done:!!player&&!!camera,label:"Player and camera initialized"},
+  {done:!!document.querySelector("#shoot")&&!!document.querySelector("#moveZone")&&!!document.querySelector("#lookZone"),label:"Player controls initialized"},
+  {done:!!document.querySelector("#phonePanel")&&!!document.querySelector("#settingsPanel"),label:"Game interface initialized"},
+  {done:warmupSceneReady,label:"Loading Room shaders compiled"}
+ ];
+ const completed=milestones.filter(item=>item.done).length;
+ const loaded=Math.round(completed/milestones.length*100);
+ const next=milestones.find(item=>!item.done);
  if(percent&&percent.textContent!==loaded+"%")percent.textContent=loaded+"%";
  if(progress)progress.style.width=loaded+"%";
+ if(status)status.textContent=next?next.label+"…":(elapsed<30000?"Startup sequence finishing…":"Ready");
  if(elapsed>=30000&&warmupSceneReady)finishWarmupRoom();
- else if(elapsed>=30000){const status=warmupHud.querySelector(".warmup-status");if(status)status.textContent="FINISHING ARENA SETUP…";}
 }
 
 function companionAttack(){companionLaunched=false;droneExtras.forEach(obj=>obj.visible=false);}
