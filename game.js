@@ -396,7 +396,7 @@ function buildPersonalHQ(){
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  sb(92,12,178,0,0,0,hull);sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
  sb(34,8,66,0,19,-18,hull);sb(22,5,42,0,25,-22,hullLight);
- const prow=new THREE.Mesh(new THREE.ConeGeometry(43,92,4),hull);prow.rotation.x=Math.PI/2;prow.position.set(0,3,-132);prow.scale.set(1,.55,1);ship.add(prow);
+ // REMOVED OVERSIZED DARK PYRAMID PROW: the four-sided cone was filling the camera view and hiding the mothership. Keep the main hull and side windows unobstructed.
  for(const side of [-1,1]){sb(24,7,112,side*53,-1,18,hull);sb(15,4,90,side*55,4,20,hullLight);sb(8,2,105,side*55,8,20,shipGlow);const engine=new THREE.Mesh(new THREE.CylinderGeometry(5.5,7,18,16),darkHull);engine.rotation.x=Math.PI/2;engine.position.set(side*24,-1,94);ship.add(engine);const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(4.2,5.2,20,16),new THREE.MeshBasicMaterial({color:0x39dfff,transparent:true,opacity:.72}));exhaust.rotation.x=Math.PI/2;exhaust.position.set(side*24,-1,108);ship.add(exhaust);const glow=new THREE.PointLight(0x39dfff,3.2,75);glow.position.set(side*24,-1,115);ship.add(glow);}
  for(let i=0;i<9;i++)sb(1.1,1.4,112,-35+i*8,7,14,shipGlow);
  // SIDE WINDOWS: bright horizontal window strip on both visible hull sides; keep the ship upright.
