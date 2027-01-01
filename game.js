@@ -390,7 +390,7 @@ function buildPersonalHQ(){
  for(let i=0;i<(mobilePerformanceMode?420:1450);i++){const a=Math.random()*Math.PI*2,r=7+Math.sqrt(Math.random())*188;const blade=new THREE.Mesh(bladeGeo,i%3?bladeMat:bladeMat2);blade.position.set(Math.cos(a)*r,-.22,Math.sin(a)*r);blade.rotation.z=(Math.random()-.5)*.3;blade.rotation.y=Math.random()*Math.PI;blade.scale.set(.7+Math.random()*.65,.65+Math.random()*.8,.7+Math.random()*.65);hq.add(blade);}
 
  // DISTANT MOTHERSHIP: colossal return objective visible beyond the protected reactor valley.
- const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,5,-305);ship.rotation.y=Math.PI;
+ const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,126,-346);ship.rotation.y=Math.PI;
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  sb(92,12,178,0,0,0,hull);sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
@@ -400,7 +400,7 @@ function buildPersonalHQ(){
  for(let i=0;i<9;i++)sb(1.1,1.4,112,-35+i*8,7,14,shipGlow);
  for(const side of [-1,1]){const fin=new THREE.Mesh(new THREE.ConeGeometry(18,65,4),hullLight);fin.rotation.z=side*.35;fin.position.set(side*43,13,64);ship.add(fin);const nav=new THREE.PointLight(side>0?0x3ecfff:0xff5d67,2.2,42);nav.position.set(side*65,5,48);ship.add(nav);}
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(30,5,26),shipGlow);bridge.position.set(0,28,-34);ship.add(bridge);
- const shipHalo=new THREE.Mesh(new THREE.TorusGeometry(82,1.4,8,96),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.24}));shipHalo.position.set(0,-4,0);shipHalo.rotation.x=Math.PI/2;ship.add(shipHalo);ship.scale.setScalar(.9);hq.add(ship);hq.userData.mothership=ship;
+ const shipHalo=new THREE.Mesh(new THREE.TorusGeometry(82,1.4,8,96),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.24}));shipHalo.position.set(0,-4,0);shipHalo.rotation.x=Math.PI/2;ship.add(shipHalo);ship.scale.setScalar(.56);hq.add(ship);hq.userData.mothership=ship;
  // Expanded bike service bay with illuminated pad, canopy, signage and a detailed reactor-runner bike.
  const bikeBay=new THREE.Group();bikeBay.name="BLUUNBI Bike Service Station";bikeBay.position.set(48,0,34);hq.add(bikeBay);
  const bayFloor=mat(0x182d39,.42,.62),bayEdge=mat(0x37d8ef,.22,.52,0x0786a6),bikeDark=mat(0x101820,.42,.45);
