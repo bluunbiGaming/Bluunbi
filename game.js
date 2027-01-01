@@ -388,7 +388,7 @@ function buildPersonalHQ(){
 
  // FULL-SHIP SHOWCASE: remove the summit completely and give the mothership open sky around its entire silhouette.
  // The ship is twice its previous size and set farther from the player so the nose, hull, engines and bridge all fit in view.
- const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,112,-680);ship.rotation.y=Math.PI;
+ const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,140,-680);ship.rotation.set(.12,Math.PI,Math.PI/2);
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  sb(92,12,178,0,0,0,hull);sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
