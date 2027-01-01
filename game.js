@@ -370,10 +370,7 @@ function buildPersonalHQ(){
  const lakeRim=new THREE.Mesh(new THREE.TorusGeometry(34,.8,8,80),grassLight);lakeRim.rotation.x=Math.PI/2;lakeRim.position.set(178,-.92,18);hq.add(lakeRim);
  const pineMat=mat(0x24583a,.94,.02),pineTip=mat(0x39784a,.94,.01),trunkMat=mat(0x61452d,.96,0);
  for(let i=0;i<(mobilePerformanceMode?48:92);i++){const a=i*2.399,r=145+(i%8)*14,x=Math.cos(a)*r,z=Math.sin(a)*r;const tree=new THREE.Group();tree.position.set(x,-.4,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.55,5,7),trunkMat);trunk.position.y=2.5;tree.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.ConeGeometry(3.8-j*.65,7,8),j===2?pineTip:pineMat);crown.position.y=5+j*3;tree.add(crown);}tree.scale.setScalar(.75+(i%5)*.12);hq.add(tree);}
- // Luminous energy canopy keeps the oasis warm while the ice storm rages outside.
- const dome=new THREE.Mesh(new THREE.SphereGeometry(158,48,32),new THREE.MeshPhysicalMaterial({color:0x8ce8c8,roughness:.16,metalness:.08,transparent:true,opacity:.055,transmission:.35,side:THREE.BackSide,depthWrite:false}));dome.position.y=28;hq.add(dome);
- const domeRim=new THREE.Mesh(new THREE.TorusGeometry(158,1.15,10,128),mat(0x8cebd2,.25,.5,0x1b9e81));domeRim.rotation.x=Math.PI/2;domeRim.position.y=2;hq.add(domeRim);
- for(let i=0;i<8;i++){const a=i*Math.PI/4;const pylon=new THREE.Mesh(new THREE.CylinderGeometry(1.2,2,18,8),gold);pylon.position.set(Math.cos(a)*151,8,Math.sin(a)*151);hq.add(pylon);const beacon=new THREE.PointLight(0x71f2d1,2.2,38);beacon.position.set(Math.cos(a)*151,18,Math.sin(a)*151);hq.add(beacon);}
+ // Open sky: the old blue energy dome, perimeter ring and pylons are intentionally removed.
  // Ring of immense glacier peaks, with snow caps and blue ice faces.
  for(let i=0;i<(mobilePerformanceMode?26:40);i++){const a=i*Math.PI*2/40,r=322+(i%4)*12,x=Math.cos(a)*r,z=Math.sin(a)*r,h=92+(i%7)*13,w=35+(i%4)*8;const peak=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),rockMat);peak.position.set(x,h*.48-1,z);peak.rotation.y=a*.37;hq.add(peak);const cap=new THREE.Mesh(new THREE.ConeGeometry(w*.54,h*.43,7),iceMat);cap.position.set(x,h*.78,z);cap.rotation.y=a*.37;hq.add(cap);}
  // Lightweight animated snow cloud, intensified toward the storm wall.
@@ -389,8 +386,12 @@ function buildPersonalHQ(){
  const bladeGeo=new THREE.ConeGeometry(.11,1.05,3),bladeMat=mat(0x8fc95a,.98,0),bladeMat2=mat(0x5e9f42,.98,0);
  for(let i=0;i<(mobilePerformanceMode?420:1450);i++){const a=Math.random()*Math.PI*2,r=7+Math.sqrt(Math.random())*188;const blade=new THREE.Mesh(bladeGeo,i%3?bladeMat:bladeMat2);blade.position.set(Math.cos(a)*r,-.22,Math.sin(a)*r);blade.rotation.z=(Math.random()-.5)*.3;blade.rotation.y=Math.random()*Math.PI;blade.scale.set(.7+Math.random()*.65,.65+Math.random()*.8,.7+Math.random()*.65);hq.add(blade);}
 
- // DISTANT MOTHERSHIP: colossal return objective visible beyond the protected reactor valley.
- const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,150,-346);ship.rotation.y=Math.PI;
+ // CINEMATIC SUMMIT: a separate distant mountain gives the full mothership a clean skyline silhouette.
+ const summitRock=new THREE.Mesh(new THREE.ConeGeometry(188,164,9),new THREE.MeshStandardMaterial({color:0x354a5a,roughness:.96,metalness:.06}));summitRock.position.set(0,72,-500);summitRock.rotation.y=.18;hq.add(summitRock);
+ const summitSnow=new THREE.Mesh(new THREE.ConeGeometry(102,70,9),iceMat);summitSnow.position.set(0,126,-500);summitSnow.rotation.y=.18;hq.add(summitSnow);
+ const summitRidge=new THREE.Mesh(new THREE.ConeGeometry(142,92,9),rockMat);summitRidge.position.set(0,100,-500);summitRidge.rotation.y=.18;hq.add(summitRidge);
+ // DISTANT MOTHERSHIP: framed as a complete mountain-top landmark, not cropped overhead.
+ const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,166,-500);ship.rotation.y=Math.PI;
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  sb(92,12,178,0,0,0,hull);sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
@@ -400,7 +401,7 @@ function buildPersonalHQ(){
  for(let i=0;i<9;i++)sb(1.1,1.4,112,-35+i*8,7,14,shipGlow);
  for(const side of [-1,1]){const fin=new THREE.Mesh(new THREE.ConeGeometry(18,65,4),hullLight);fin.rotation.z=side*.35;fin.position.set(side*43,13,64);ship.add(fin);const nav=new THREE.PointLight(side>0?0x3ecfff:0xff5d67,2.2,42);nav.position.set(side*65,5,48);ship.add(nav);}
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(30,5,26),shipGlow);bridge.position.set(0,28,-34);ship.add(bridge);
- const shipHalo=new THREE.Mesh(new THREE.TorusGeometry(82,1.4,8,96),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.24}));shipHalo.position.set(0,-4,0);shipHalo.rotation.x=Math.PI/2;ship.add(shipHalo);ship.scale.setScalar(1.68);hq.add(ship);hq.userData.mothership=ship;
+ ship.scale.setScalar(1.08);hq.add(ship);hq.userData.mothership=ship;
  // Expanded bike service bay with illuminated pad, canopy, signage and a detailed reactor-runner bike.
  const bikeBay=new THREE.Group();bikeBay.name="BLUUNBI Bike Service Station";bikeBay.position.set(48,0,34);hq.add(bikeBay);
  const bayFloor=mat(0x182d39,.42,.62),bayEdge=mat(0x37d8ef,.22,.52,0x0786a6),bikeDark=mat(0x101820,.42,.45);
