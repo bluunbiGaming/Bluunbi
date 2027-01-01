@@ -1492,7 +1492,7 @@ rosterGroups.forEach(group=>group.forEach(enemy=>enemy.visible=false));
 armyLineupGroups.forEach(group=>group.forEach(enemy=>enemy.visible=false));
 powerPickupObjects.forEach(g=>g.visible=false);
 warmupRoom.visible=true;
-const warmupCompilePromise=typeof renderer.compileAsync==="function"?renderer.compileAsync(scene,camera).then(()=>true).catch(()=>true):Promise.resolve(true);
+const warmupCompilePromise=typeof renderer.compileAsync==="function"?renderer.compileAsync(scene,camera).then(()=>true).catch(error=>{console.warn("BLUUNBI async shader compilation fallback:",error);try{renderer.compile(scene,camera);return true;}catch(fallbackError){console.error("BLUUNBI shader compilation failed:",fallbackError);return false;}}):Promise.resolve(true);
 warmupCompilePromise.then(()=>{warmupSceneReady=true;});
 function finishWarmupRoom(){
   if(!warmupActive)return;
