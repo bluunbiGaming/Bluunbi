@@ -445,6 +445,18 @@ function buildPersonalHQ(){
   const hatchStripe=new THREE.Mesh(new THREE.BoxGeometry(.16,6.8,21),bayGlow);hatchStripe.position.set(side*5.48,0,12.5);hatch.add(hatchStripe);ship.add(hatch);
   for(let k=0;k<6;k++){const rail=new THREE.Mesh(new THREE.BoxGeometry(.5,.22,54),bayFrame);rail.position.set(side*48.1,3,-7);rail.scale.z=1;ship.add(rail);break;}
  }
+ // ILLUMINATED BOARDING RAMP: a broad, walkable approach aligned with the existing port-side entrance.
+ const rampDeck=mat(0x1a3443,.38,.72),rampRail=mat(0x294b60,.32,.76),rampGlow=new THREE.MeshStandardMaterial({color:0x63efff,emissive:0x18c9ef,emissiveIntensity:2.1,metalness:.35,roughness:.24}),rampWhite=new THREE.MeshBasicMaterial({color:0xc7faff});
+ sb(31,.85,17,-59.5,-5.35,0,rampDeck);
+ sb(31,.18,.42,-59.5,-4.83,-8.05,rampRail);sb(31,.18,.42,-59.5,-4.83,8.05,rampRail);
+ sb(.55,1.05,.55,-74.4,-4.45,-8.05,rampRail);sb(.55,1.05,.55,-74.4,-4.45,8.05,rampRail);
+ sb(.55,1.05,.55,-44.6,-4.45,-8.05,rampRail);sb(.55,1.05,.55,-44.6,-4.45,8.05,rampRail);
+ for(const side of [-1,1]){
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(29.5,.12,.32),rampGlow);strip.position.set(-59.5,-4.82,side*7.55);ship.add(strip);
+  for(let i=0;i<8;i++){const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.35,.13,.52),rampWhite);lamp.position.set(-72.1+i*3.6,-4.79,side*6.7);ship.add(lamp);const glow=new THREE.PointLight(0x55dfff,.42,5);glow.position.set(-72.1+i*3.6,-4.2,side*6.7);ship.add(glow);}
+ }
+ for(let i=0;i<6;i++){const tread=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,13.2),rampGlow);tread.position.set(-70+i*4.1,-4.89,0);ship.add(tread);}
+ const rampSign=new THREE.Mesh(new THREE.BoxGeometry(.22,2.2,10),rampGlow);rampSign.position.set(-44.3,-2.9,0);ship.add(rampSign);
  // Interior home layout: open rooms connected by a broad central passage.
  const homeBed=mat(0x26384c,.82,.12),homeFabric=mat(0x9fb8c7,.9,.04),homeWood=mat(0x6c4931,.72,.12),homeScreen=mat(0x0b2230,.22,.5,0x087eaa);
  sb(22,1.2,34,25,-4.35,-57,homeWood);sb(20,2.2,30,25,-2.65,-57,homeBed);sb(20,.65,11,25,-1.25,-65,homeFabric);
