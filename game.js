@@ -456,7 +456,8 @@ function buildPersonalHQ(){
   for(let i=0;i<8;i++){const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.35,.13,.52),rampWhite);lamp.position.set(-72.1+i*3.6,-4.79,side*6.7);ship.add(lamp);const glow=new THREE.PointLight(0x55dfff,.42,5);glow.position.set(-72.1+i*3.6,-4.2,side*6.7);ship.add(glow);}
  }
  for(let i=0;i<6;i++){const tread=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,13.2),rampGlow);tread.position.set(-70+i*4.1,-4.89,0);ship.add(tread);}
- // Keep the ramp threshold completely open: no panel, invisible collider, or door slab crosses the walkway.\n const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.55,0);ship.add(thresholdGlow);
+ // Keep the ramp threshold completely open: no panel, invisible collider, or door slab crosses the walkway.
+ const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.55,0);ship.add(thresholdGlow);
  // Interior home layout: open rooms connected by a broad central passage.
  const homeBed=mat(0x26384c,.82,.12),homeFabric=mat(0x9fb8c7,.9,.04),homeWood=mat(0x6c4931,.72,.12),homeScreen=mat(0x0b2230,.22,.5,0x087eaa);
  sb(22,1.2,34,25,-4.35,-57,homeWood);sb(20,2.2,30,25,-2.65,-57,homeBed);sb(20,.65,11,25,-1.25,-65,homeFabric);
