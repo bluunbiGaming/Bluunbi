@@ -412,7 +412,7 @@ function buildPersonalHQ(){
  for(const side of [-1,1]){
   const bayDark=mat(0x030a12,.3,.72),bayFrame=mat(0x66879a,.24,.82),bayGlow=mat(0x39e4ff,.2,.55,0x12a9d5),board=mat(0x142b3a,.32,.72),chip=mat(0x233f50,.28,.78),copper=mat(0xb76c35,.32,.7),screenMat=new THREE.MeshBasicMaterial({color:0x18c9ed});
   // Recessed open bay with structural frame, visible from outside.
-  sb(.45,8.5,58,side*46.35,3,-7,bayDark);
+  if(side<0){sb(.45,8.5,24,side*46.35,3,-24,bayDark);sb(.45,8.5,10,side*46.35,3,17,bayDark);}else sb(.45,8.5,58,side*46.35,3,-7,bayDark);
   for(const z of [-37,23])sb(1.4,9,.9,side*47,3,z,bayFrame);
   for(const y of [-1.1,7.1])sb(1.5,.8,60,side*47,y,-7,bayFrame);
   // Exposed server racks and glowing circuit boards.
