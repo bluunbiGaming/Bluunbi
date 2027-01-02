@@ -463,9 +463,9 @@ function buildPersonalHQ(){
  // SEALED SHIP ACCESS: a visible cyan security barrier closes the ramp entrance.
  const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.54,0);ship.add(thresholdGlow);
  const shipBarrierMat=new THREE.MeshStandardMaterial({color:0x39dfff,emissive:0x087fa8,emissiveIntensity:1.8,transparent:true,opacity:.38,metalness:.35,roughness:.2,depthWrite:false});
- const shipBarrier=new THREE.Mesh(new THREE.BoxGeometry(.5,9.2,25.2),shipBarrierMat);shipBarrier.name="Mothership Access Barrier";shipBarrier.position.set(-44.4,-1.05,0);ship.add(shipBarrier);
+ const shipBarrier=new THREE.Mesh(new THREE.BoxGeometry(.5,9.2,25.2),shipBarrierMat);shipBarrier.name="Mothership Access Barrier";shipBarrier.position.set(-44.4,-3.0,0);ship.add(shipBarrier);
  const barrierFrame=mat(0x78efff,.22,.72,0x12bfe8);
- for(const z of [-12.9,12.9]){const post=new THREE.Mesh(new THREE.BoxGeometry(.65,9.4,.65),barrierFrame);post.position.set(-44.4,-1.05,z);ship.add(post);}
+ for(const z of [-12.9,12.9]){const post=new THREE.Mesh(new THREE.BoxGeometry(.65,9.4,.65),barrierFrame);post.position.set(-44.4,-3.0,z);ship.add(post);}
  for(const y of [-5.55,3.45]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.7,.22,26.2),barrierFrame);rail.position.set(-44.4,y,0);ship.add(rail);}
  for(let i=0;i<9;i++){const scan=new THREE.Mesh(new THREE.BoxGeometry(.08,.055,24.6),new THREE.MeshBasicMaterial({color:0xb8faff,transparent:true,opacity:.72}));scan.position.set(-44.08,-5.05+i*.98,0);ship.add(scan);}
  // INTERIOR LIGHTING: broad soft ceiling wash plus warm room fill prevents dark hull shadows on mobile.
