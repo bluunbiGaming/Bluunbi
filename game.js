@@ -390,13 +390,13 @@ function buildPersonalHQ(){
  hq.userData.oasis={safeRadius:210,stormStart:999,boundary:1000};hq.name="BLUUNBI Reactor HQ · Emerald Oasis";
  // SHOOTING-TEST FLOOR: give the player a broad, solid work surface inside HQ.
  // Match the shooting test map's dark metallic floor, fine grid and cyan-blue edge trim.
- const hqWorkFloor=new THREE.Mesh(new THREE.PlaneGeometry(340,320),mat(0x101923,.48,.22));
+ const hqWorkFloor=new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x101923,.48,.22));
  hqWorkFloor.rotation.x=-Math.PI/2;hqWorkFloor.position.y=-.82;hqWorkFloor.receiveShadow=true;hq.add(hqWorkFloor);
  const hqFloorLine=mat(0x273846,.7,.15);
- for(let x=-160;x<=160;x+=10){const line=new THREE.Mesh(new THREE.BoxGeometry(.025,.012,310),hqFloorLine);line.position.set(x,-.808,0);hq.add(line);}
- for(let z=-150;z<=150;z+=10){const line=new THREE.Mesh(new THREE.BoxGeometry(330,.012,.025),hqFloorLine);line.position.set(0,-.807,z);hq.add(line);}
+ for(let x=-100;x<=100;x+=10){const line=new THREE.Mesh(new THREE.BoxGeometry(.025,.012,210),hqFloorLine);line.position.set(x,-.808,0);hq.add(line);}
+ for(let z=-100;z<=100;z+=10){const line=new THREE.Mesh(new THREE.BoxGeometry(210,.012,.025),hqFloorLine);line.position.set(0,-.807,z);hq.add(line);}
  const hqFloorEdge=mat(0x2c5366,.3,.6,0x0a3042);
- for(const z of [-160,160]){const edge=new THREE.Mesh(new THREE.BoxGeometry(340,.12,.22),hqFloorEdge);edge.position.set(0,-.74,z);hq.add(edge);}
+ for(const z of [-110,110]){const edge=new THREE.Mesh(new THREE.BoxGeometry(220,.12,.22),hqFloorEdge);edge.position.set(0,-.74,z);hq.add(edge);}
 
  // FULL-SHIP SHOWCASE: remove the summit completely and give the mothership open sky around its entire silhouette.
  // The ship is twice its previous size and set farther from the player so the nose, hull, engines and bridge all fit in view.
