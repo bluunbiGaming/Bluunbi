@@ -826,7 +826,8 @@ function teleportToStage(index){
  warmupRoom.visible=false;
  if(index!==-1&&index!==-6&&(index<0||index>=bossStages.length))return;
  const isRange=index===-1,isPersonalHQ=index===-6;scene.fog=isPersonalHQ?new THREE.FogExp2(0xd9e4e8,.00025):defaultSceneFog;scene.background.set(isPersonalHQ?0x9dc9dc:0x03070c);
- if(isPersonalHQ)ensurePersonalHQ();\n if(isPersonalHQ&&personalHQGroup?.userData?.mothership){personalHQGroup.userData.mothership.userData.playerInside=false;personalHQGroup.userData.mothership.userData.lastPlayerLocal=null;}
+ if(isPersonalHQ)ensurePersonalHQ();
+  if(isPersonalHQ&&personalHQGroup?.userData?.mothership){personalHQGroup.userData.mothership.userData.playerInside=false;personalHQGroup.userData.mothership.userData.lastPlayerLocal=null;}
  activeStage=index;
  if(index>=0)buildEnemyRosterModels();
  arenaBase.visible=isRange;player.visible=true;skyGroup.visible=!isPersonalHQ;stageGroups.forEach((g,i)=>g.visible=i===index);if(personalHQGroup)personalHQGroup.visible=isPersonalHQ;machineObjects.forEach(m=>m.visible=isRange);
