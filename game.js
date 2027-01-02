@@ -378,7 +378,7 @@ function buildPersonalHQ(){
  const lake=new THREE.Mesh(new THREE.CircleGeometry(34,64),waterMat);lake.rotation.x=-Math.PI/2;lake.position.set(178,-1.12,18);hq.add(lake);
  const lakeRim=new THREE.Mesh(new THREE.TorusGeometry(34,.8,8,80),grassLight);lakeRim.rotation.x=Math.PI/2;lakeRim.position.set(178,-.92,18);hq.add(lakeRim);
  const pineMat=mat(0x24583a,.94,.02),pineTip=mat(0x39784a,.94,.01),trunkMat=mat(0x61452d,.96,0);
- for(let i=0;i<(mobilePerformanceMode?48:92);i++){const a=i*2.399,r=145+(i%8)*14,x=Math.cos(a)*r,z=Math.sin(a)*r;const tree=new THREE.Group();tree.position.set(x,-.4,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.55,5,7),trunkMat);trunk.position.y=2.5;tree.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.ConeGeometry(3.8-j*.65,7,8),j===2?pineTip:pineMat);crown.position.y=5+j*3;tree.add(crown);}tree.scale.setScalar(.75+(i%5)*.12);hq.add(tree);}
+ for(let i=0;i<(mobilePerformanceMode?48:92);i++){const a=i*2.399,r=145+(i%8)*14,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<122&&z>-235&&z<0)continue;const tree=new THREE.Group();tree.position.set(x,-.4,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.55,5,7),trunkMat);trunk.position.y=2.5;tree.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.ConeGeometry(3.8-j*.65,7,8),j===2?pineTip:pineMat);crown.position.y=5+j*3;tree.add(crown);}tree.scale.setScalar(.75+(i%5)*.12);hq.add(tree);}
  // Open sky: the old blue energy dome, perimeter ring and pylons are intentionally removed.
  // Ring of immense glacier peaks, with snow caps and blue ice faces.
  for(let i=0;i<(mobilePerformanceMode?26:40);i++){const a=i*Math.PI*2/40,r=322+(i%4)*12,x=Math.cos(a)*r,z=Math.sin(a)*r,h=92+(i%7)*13,w=35+(i%4)*8;const peak=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),rockMat);peak.position.set(x,h*.48-1,z);peak.rotation.y=a*.37;hq.add(peak);const cap=new THREE.Mesh(new THREE.ConeGeometry(w*.54,h*.43,7),iceMat);cap.position.set(x,h*.78,z);cap.rotation.y=a*.37;hq.add(cap);}
@@ -404,7 +404,7 @@ function buildPersonalHQ(){
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  // WALKABLE INTERIOR: replace the solid display-block hull with a deck and real perimeter walls.
- const deckMat=mat(0x172b39,.48,.62),interiorWall=mat(0x263e50,.42,.68),interiorTrim=mat(0x39d8f3,.24,.58,0x087f9e);
+ const deckMat=mat(0x405b6d,.42,.5),interiorWall=mat(0x526d7d,.52,.42),interiorTrim=mat(0x39d8f3,.24,.58,0x087f9e);
  sb(92,1.5,178,0,-5.35,0,deckMat);
  sb(1.8,11.5,75,-45.2,.55,-51.5,hull);sb(1.8,11.5,75,-45.2,.55,51.5,hull);sb(1.8,11.5,178,45.2,.55,0,hull);
  sb(92,11.5,1.8,0,.55,-88.2,hull);sb(92,11.5,1.8,0,.55,88.2,hull);
@@ -447,25 +447,27 @@ function buildPersonalHQ(){
   const hatchStripe=new THREE.Mesh(new THREE.BoxGeometry(.16,6.8,21),bayGlow);hatchStripe.position.set(side*5.48,0,12.5);hatch.add(hatchStripe);ship.add(hatch);
   for(let k=0;k<6;k++){const rail=new THREE.Mesh(new THREE.BoxGeometry(.5,.22,54),bayFrame);rail.position.set(side*48.1,3,-7);rail.scale.z=1;ship.add(rail);break;}
  }
- // ILLUMINATED BOARDING RAMP: a broad, walkable approach aligned with the existing port-side entrance.
- const rampDeck=mat(0x1a3443,.38,.72),rampRail=mat(0x294b60,.32,.76),rampGlow=new THREE.MeshStandardMaterial({color:0x63efff,emissive:0x18c9ef,emissiveIntensity:2.1,metalness:.35,roughness:.24}),rampWhite=new THREE.MeshBasicMaterial({color:0xc7faff});
- sb(31,.85,17,-59.5,-5.35,0,rampDeck);
- sb(31,.18,.42,-59.5,-4.83,-8.05,rampRail);sb(31,.18,.42,-59.5,-4.83,8.05,rampRail);
- sb(.55,1.05,.55,-74.4,-4.45,-8.05,rampRail);sb(.55,1.05,.55,-74.4,-4.45,8.05,rampRail);
- sb(.55,1.05,.55,-44.6,-4.45,-8.05,rampRail);sb(.55,1.05,.55,-44.6,-4.45,8.05,rampRail);
+ // ILLUMINATED, FLOOR-TO-DECK RAMP: the outer edge meets the HQ floor and the inner edge meets the ship deck exactly.
+ const rampDeck=mat(0x405b6d,.38,.58),rampRail=mat(0x496779,.32,.68),rampGlow=new THREE.MeshStandardMaterial({color:0x8af4ff,emissive:0x28dfff,emissiveIntensity:2.5,metalness:.25,roughness:.22}),rampWhite=new THREE.MeshBasicMaterial({color:0xe5fdff});
+ const rampAssembly=new THREE.Group();rampAssembly.position.set(-59.5,-5.7327,0);rampAssembly.rotation.z=.0456;ship.add(rampAssembly);
+ const rb=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);rampAssembly.add(o);return o;};
+ rb(31,.85,17,0,0,0,rampDeck);
+ rb(31,.18,.42,0,.55,-8.05,rampRail);rb(31,.18,.42,0,.55,8.05,rampRail);
+ rb(.55,1.05,.55,-14.9,1.0,-8.05,rampRail);rb(.55,1.05,.55,-14.9,1.0,8.05,rampRail);
+ rb(.55,1.05,.55,14.9,1.0,-8.05,rampRail);rb(.55,1.05,.55,14.9,1.0,8.05,rampRail);
  for(const side of [-1,1]){
-  const strip=new THREE.Mesh(new THREE.BoxGeometry(29.5,.12,.32),rampGlow);strip.position.set(-59.5,-4.82,side*7.55);ship.add(strip);
-  for(let i=0;i<8;i++){const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.35,.13,.52),rampWhite);lamp.position.set(-72.1+i*3.6,-4.79,side*6.7);ship.add(lamp);const glow=new THREE.PointLight(0x55dfff,.42,5);glow.position.set(-72.1+i*3.6,-4.2,side*6.7);ship.add(glow);}
+  rb(29.5,.12,.32,0,.49,side*7.55,rampGlow);
+  for(let i=0;i<8;i++){rb(1.35,.13,.52,-12.6+i*3.6,.50,side*6.7,rampWhite);const glow=new THREE.PointLight(0x78eaff,.7,7);glow.position.set(-59.5+(-12.6+i*3.6),-4.65,side*6.7);rampAssembly.add(glow);}
  }
- for(let i=0;i<6;i++){const tread=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,13.2),rampGlow);tread.position.set(-70+i*4.1,-4.89,0);ship.add(tread);}
- // Keep the ramp threshold completely open: no panel, invisible collider, or door slab crosses the walkway.
- const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.55,0);ship.add(thresholdGlow);
+ for(let i=0;i<6;i++)rb(.22,.035,13.2,-10.5+i*4.1,.46,0,rampGlow);
+ // A small illuminated sill marks the open doorway without placing a barrier across it.
+ const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.54,0);ship.add(thresholdGlow);
  // CLEAR DOORWAY: bright jambs mark the only walk-in entrance; no door panel or invisible wall spans it.
  for(const z of [-12.7,12.7]){const jamb=new THREE.Mesh(new THREE.BoxGeometry(.55,8.2,.55),rampGlow);jamb.position.set(-44.4,-.1,z);ship.add(jamb);}
  // INTERIOR LIGHTING: broad soft ceiling wash plus warm room fill prevents dark hull shadows on mobile.
- const interiorAmbient=new THREE.HemisphereLight(0xd9f4ff,0x334b5c,1.35);ship.add(interiorAmbient);
- for(const z of [-62,-38,-12,14,40,66]){const ceilingLight=new THREE.PointLight(0x8feaff,1.35,34);ceilingLight.position.set(0,7.8,z);ship.add(ceilingLight);const warmLight=new THREE.PointLight(0xffd5a1,.48,24);warmLight.position.set(0,3.4,z);ship.add(warmLight);}
- for(const side of [-1,1]){const wallWash=new THREE.PointLight(0x54cfff,.8,28);wallWash.position.set(side*34,2,0);ship.add(wallWash);}
+ const interiorAmbient=new THREE.HemisphereLight(0xe8f7ff,0x607080,2.25);ship.add(interiorAmbient);ship.add(new THREE.AmbientLight(0xc9e5f5,1.15));
+ for(const z of [-62,-38,-12,14,40,66]){const ceilingLight=new THREE.PointLight(0xb9edff,3.2,48);ceilingLight.position.set(0,7.8,z);ship.add(ceilingLight);const warmLight=new THREE.PointLight(0xffd5b0,1.15,34);warmLight.position.set(0,3.4,z);ship.add(warmLight);}
+ for(const side of [-1,1]){const wallWash=new THREE.PointLight(0x78dfff,1.6,38);wallWash.position.set(side*34,2,0);ship.add(wallWash);}
  // Interior home layout: open rooms connected by a broad central passage.
  const homeBed=mat(0x26384c,.82,.12),homeFabric=mat(0x9fb8c7,.9,.04),homeWood=mat(0x6c4931,.72,.12),homeScreen=mat(0x0b2230,.22,.5,0x087eaa);
  sb(22,1.2,34,25,-4.35,-57,homeWood);sb(20,2.2,30,25,-2.65,-57,homeBed);sb(20,.65,11,25,-1.25,-65,homeFabric);
@@ -494,7 +496,19 @@ function buildPersonalHQ(){
  for(const x of [-30,-15,0,15,30]){const ceiling=new THREE.Mesh(new THREE.BoxGeometry(8,.18,2.2),roomEdge);ceiling.position.set(x,5.5,0);ship.add(ceiling);const light=new THREE.PointLight(0x54dfff,.7,16);light.position.set(x,4.9,0);ship.add(light);}
  // Connected private rooms remain around the perimeter; broad central lanes stay unobstructed.
  ship.userData.playerInside=false;ship.userData.lastPlayerLocal=null;
- ship.userData.walkBoxes=[{minX:21,maxX:29,minZ:-39,maxZ:-29},{minX:-29,maxX:-21,minZ:-39,maxZ:-29},{minX:21,maxX:29,minZ:-12,maxZ:-2},{minX:-29,maxX:-21,minZ:-12,maxZ:-2},{minX:-9,maxX:9,minZ:24,maxZ:32},{minX:-9,maxX:9,minZ:65,maxZ:73}];
+ ship.userData.walkBoxes=[
+  {minX:14,maxX:36,minZ:-74,maxZ:-40},
+  {minX:8,maxX:32,minZ:-18,maxZ:-6},
+  {minX:-6,maxX:6,minZ:-28,maxZ:-20},
+  {minX:-9,maxX:9,minZ:24,maxZ:32},
+  {minX:-9,maxX:9,minZ:65,maxZ:73},
+  {minX:32,maxX:38,minZ:-57,maxZ:-47},{minX:32,maxX:38,minZ:-34,maxZ:-24},{minX:32,maxX:38,minZ:-11,maxZ:-1},{minX:32,maxX:38,minZ:12,maxZ:22},
+  {minX:-38,maxX:-32,minZ:-57,maxZ:-47},{minX:-38,maxX:-32,minZ:-34,maxZ:-24},{minX:-38,maxX:-32,minZ:-11,maxZ:-1},{minX:-38,maxX:-32,minZ:12,maxZ:22},
+  {minX:21,maxX:29,minZ:-39,maxZ:-29},{minX:-29,maxX:-21,minZ:-39,maxZ:-29},{minX:21,maxX:29,minZ:-12,maxZ:-2},{minX:-29,maxX:-21,minZ:-12,maxZ:-2},
+  {minX:21,maxX:29,minZ:14,maxZ:26},{minX:-29,maxX:-21,minZ:14,maxZ:26},
+  {minX:-18,maxX:18,minZ:66,maxZ:72},
+  {minX:-42,maxX:-21,minZ:24,maxZ:32}
+ ];
  for(const side of [-1,1]){const fin=new THREE.Mesh(new THREE.ConeGeometry(18,65,4),hullLight);fin.rotation.z=side*.35;fin.position.set(side*43,13,64);ship.add(fin);const nav=new THREE.PointLight(side>0?0x3ecfff:0xff5d67,2.2,42);nav.position.set(side*65,5,48);ship.add(nav);}
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(30,5,26),shipGlow);bridge.position.set(0,28,-34);ship.add(bridge);
  ship.scale.setScalar(1.3);hq.add(ship);hq.userData.mothership=ship;ship.updateMatrixWorld(true);
@@ -1700,6 +1714,8 @@ if(reactorCore){const floatY=29+Math.sin(enemyNow*.00125)*.55;const pulse=1+Math
   const ship=personalHQGroup.userData.mothership;ship.updateMatrixWorld(true);
   const local=ship.worldToLocal(player.position.clone()),previous=ship.userData.lastPlayerLocal;
   const inDoor=Math.abs(local.z)<12.2;
+  // Keep the approach centered on the ramp rails before the doorway; the only wall opening is the ramp threshold.
+  if(!ship.userData.playerInside&&local.x<=-45.2&&local.x>=-75.5){local.z=THREE.MathUtils.clamp(local.z,-7.25,7.25);player.position.copy(ship.localToWorld(local.clone()));}
   // Enter only by crossing the open ramp threshold from outside toward the ship.
   if(!ship.userData.playerInside&&previous&&previous.x<=-45.2&&local.x>-45.2&&inDoor){ship.userData.playerInside=true;ship.userData.lastPlayerLocal=local.clone();}
   if(ship.userData.playerInside){
