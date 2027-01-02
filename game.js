@@ -457,7 +457,7 @@ function buildPersonalHQ(){
  rb(.55,1.05,.55,14.9,1.0,-8.05,rampRail);rb(.55,1.05,.55,14.9,1.0,8.05,rampRail);
  for(const side of [-1,1]){
   rb(29.5,.12,.32,0,.49,side*7.55,rampGlow);
-  for(let i=0;i<8;i++){rb(1.35,.13,.52,-12.6+i*3.6,.50,side*6.7,rampWhite);const glow=new THREE.PointLight(0x78eaff,.7,7);glow.position.set(-59.5+(-12.6+i*3.6),-4.65,side*6.7);rampAssembly.add(glow);}
+  for(let i=0;i<8;i++){rb(1.35,.13,.52,-12.6+i*3.6,.50,side*6.7,rampWhite);const glow=new THREE.PointLight(0x78eaff,.7,7);glow.position.set(-12.6+i*3.6,1.08,side*6.7);rampAssembly.add(glow);}
  }
  for(let i=0;i<6;i++)rb(.22,.035,13.2,-10.5+i*4.1,.46,0,rampGlow);
  // A small illuminated sill marks the open doorway without placing a barrier across it.
