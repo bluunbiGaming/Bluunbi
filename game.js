@@ -400,13 +400,13 @@ function buildPersonalHQ(){
 
  // FULL-SHIP SHOWCASE: remove the summit completely and give the mothership open sky around its entire silhouette.
  // The ship is twice its previous size and set farther from the player so the nose, hull, engines and bridge all fit in view.
- const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,7,-300);ship.rotation.set(0,Math.PI/2,0);
+ const ship=new THREE.Group();ship.name="BLUUNBI Mothership · Reactor Return Objective";ship.position.set(0,7,-118);ship.rotation.set(0,Math.PI/2,0);
  const hull=mat(0x344b60,.32,.78),hullLight=mat(0x7896a8,.28,.72),darkHull=mat(0x101e2c,.42,.68),shipGlow=mat(0x42e5ff,.22,.48,0x13a6dc);
  const sb=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,ship);
  // WALKABLE INTERIOR: replace the solid display-block hull with a deck and real perimeter walls.
  const deckMat=mat(0x172b39,.48,.62),interiorWall=mat(0x263e50,.42,.68),interiorTrim=mat(0x39d8f3,.24,.58,0x087f9e);
  sb(92,1.5,178,0,-5.35,0,deckMat);
- sb(1.8,11.5,178,-45.2,.55,0,hull);sb(1.8,11.5,178,45.2,.55,0,hull);
+ sb(1.8,11.5,75,-45.2,.55,-51.5,hull);sb(1.8,11.5,75,-45.2,.55,51.5,hull);sb(1.8,11.5,178,45.2,.55,0,hull);
  sb(92,11.5,1.8,0,.55,-88.2,hull);sb(92,11.5,1.8,0,.55,88.2,hull);
  sb(1.8,11.5,76,-45.2,.55,-50,hull);sb(1.8,11.5,76,-45.2,.55,50,hull);
  sb(70,8,150,0,8,4,hullLight);sb(50,7,115,0,14,10,darkHull);
@@ -456,7 +456,7 @@ function buildPersonalHQ(){
   for(let i=0;i<8;i++){const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.35,.13,.52),rampWhite);lamp.position.set(-72.1+i*3.6,-4.79,side*6.7);ship.add(lamp);const glow=new THREE.PointLight(0x55dfff,.42,5);glow.position.set(-72.1+i*3.6,-4.2,side*6.7);ship.add(glow);}
  }
  for(let i=0;i<6;i++){const tread=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,13.2),rampGlow);tread.position.set(-70+i*4.1,-4.89,0);ship.add(tread);}
- const rampSign=new THREE.Mesh(new THREE.BoxGeometry(.22,2.2,10),rampGlow);rampSign.position.set(-44.3,-2.9,0);ship.add(rampSign);
+ // Keep the ramp threshold completely open: no panel, invisible collider, or door slab crosses the walkway.\n const thresholdGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,18),rampGlow);thresholdGlow.position.set(-44.15,-4.55,0);ship.add(thresholdGlow);
  // Interior home layout: open rooms connected by a broad central passage.
  const homeBed=mat(0x26384c,.82,.12),homeFabric=mat(0x9fb8c7,.9,.04),homeWood=mat(0x6c4931,.72,.12),homeScreen=mat(0x0b2230,.22,.5,0x087eaa);
  sb(22,1.2,34,25,-4.35,-57,homeWood);sb(20,2.2,30,25,-2.65,-57,homeBed);sb(20,.65,11,25,-1.25,-65,homeFabric);
@@ -466,8 +466,26 @@ function buildPersonalHQ(){
  for(const x of [-10,0,10]){const screen=new THREE.Mesh(new THREE.BoxGeometry(6,3.2,.35),homeScreen);screen.position.set(x,2.1,57);ship.add(screen);}
  for(let i=0;i<5;i++){sb(5,8,8,36,-.8,28+i*12,interiorWall);sb(5.2,.35,8.2,36,3.3,28+i*12,interiorTrim);}
  sb(13,.8,16,-54,-5.15,0,deckMat);sb(14,.45,1.1,-46,-4.25,0,interiorTrim);
+ // SPACIOUS COMMAND DECK: open central circulation, premium metal floor inlays and ceiling light coves.
+ const roomFloor=mat(0x0d1d29,.32,.72),roomEdge=mat(0x2dd8f5,.22,.58,0x087b9c),screenFace=new THREE.MeshStandardMaterial({color:0x071522,metalness:.38,roughness:.2,emissive:0x063d58,emissiveIntensity:.85});
+ for(const x of [-34,-24,-14,14,24,34]){const lane=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,150),roomEdge);lane.position.set(x,-4.55,0);ship.add(lane);}
+ for(const z of [-72,-48,-24,0,24,48,72]){const strip=new THREE.Mesh(new THREE.BoxGeometry(76,.035,.12),roomEdge);strip.position.set(0,-4.54,z);ship.add(strip);}
+ // Main operations island: a broad walk-around console with a live holographic tactical table.
+ sb(20,1.1,7,0,-3.95,28,roomFloor);sb(18,.18,5.5,0,-3.35,28,interiorTrim);
+ const holo=new THREE.Mesh(new THREE.BoxGeometry(13,.12,3.2),new THREE.MeshBasicMaterial({color:0x087baf,transparent:true,opacity:.72}));holo.position.set(0,-3.16,28);ship.add(holo);
+ for(let k=0;k<6;k++){const node=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:k%2?0x50efff:0x7dffb5}));node.position.set(-5.2+(k%3)*5.2,-3.02,26.9+Math.floor(k/3)*2.1);ship.add(node);}
+ // Tall server cabinets on both sides, with individual status lights and ventilated doors.
+ for(const side of [-1,1])for(let rack=0;rack<4;rack++){const z=-52+rack*23;sb(5.2,8.2,9,side*35,-.8,z,roomFloor);sb(.12,6.8,.16,side*35,-.65,z-4.5,roomEdge);for(let row=0;row<6;row++){sb(3.8,.12,7,side*35,.2-row*.95,z,interiorWall);for(let led=0;led<3;led++){const light=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),new THREE.MeshBasicMaterial({color:(row+led)%3===0?0x50eaff:0x4df5a4}));light.position.set(side*35-1.1+led*1.1,.35-row*.95,z-4.62);ship.add(light);}}}
+ // Workstations and wall displays: screens face inward into the large central room.
+ for(const side of [-1,1])for(let station=0;station<3;station++){const z=-34+station*27;sb(8,1.2,5,side*25,-3.9,z,roomFloor);sb(7.3,3.5,.28,side*25,-1.35,z-2.1,screenFace);const glow=new THREE.Mesh(new THREE.BoxGeometry(6.6,2.8,.08),new THREE.MeshBasicMaterial({color:station===1?0x0b8cbd:0x07516f}));glow.position.set(side*25,-1.35,z-2.28);ship.add(glow);for(let row=0;row<4;row++){const dataLine=new THREE.Mesh(new THREE.BoxGeometry(4.8-row*.45,.055,.035),new THREE.MeshBasicMaterial({color:row%2?0x65efff:0x4bffa9}));dataLine.position.set(side*25,-.45-row*.48,z-2.34);ship.add(dataLine);}}
+ // Bridge command wall: panoramic display bank, raised captain console and overhead luminous ribs.
+ sb(34,8,1,0,.2,79,interiorWall);sb(31,5,.3,0,1.6,78.35,screenFace);
+ for(let i=0;i<7;i++){const panel=new THREE.Mesh(new THREE.BoxGeometry(4.1,3.7,.12),new THREE.MeshBasicMaterial({color:[0x063b59,0x07506d,0x0a6680][i%3]}));panel.position.set(-12.3+i*4.1,1.7,78.05);ship.add(panel);for(let k=0;k<4;k++){const line=new THREE.Mesh(new THREE.BoxGeometry(3.1-k*.3,.045,.04),new THREE.MeshBasicMaterial({color:k%2?0x65efff:0x8bffcf}));line.position.set(-12.3+i*4.1,-.1+k*.55,77.95);ship.add(line);}}
+ sb(18,1.1,5,0,-3.9,69,roomFloor);sb(16,.18,4,0,-3.3,69,interiorTrim);
+ for(const x of [-30,-15,0,15,30]){const ceiling=new THREE.Mesh(new THREE.BoxGeometry(8,.18,2.2),roomEdge);ceiling.position.set(x,5.5,0);ship.add(ceiling);const light=new THREE.PointLight(0x54dfff,.7,16);light.position.set(x,4.9,0);ship.add(light);}
+ // Connected private rooms remain around the perimeter; broad central lanes stay unobstructed.
  ship.userData.playerInside=false;ship.userData.lastPlayerLocal=null;
- ship.userData.walkBoxes=[{minX:12,maxX:38,minZ:-77,maxZ:-38},{minX:8,maxX:32,minZ:-19,maxZ:-5},{minX:-16,maxX:16,minZ:58,maxZ:73},{minX:33,maxX:40,minZ:22,maxZ:82}];
+ ship.userData.walkBoxes=[{minX:21,maxX:29,minZ:-39,maxZ:-29},{minX:-29,maxX:-21,minZ:-39,maxZ:-29},{minX:21,maxX:29,minZ:-12,maxZ:-2},{minX:-29,maxX:-21,minZ:-12,maxZ:-2},{minX:-9,maxX:9,minZ:24,maxZ:32},{minX:-9,maxX:9,minZ:65,maxZ:73}];
  for(const side of [-1,1]){const fin=new THREE.Mesh(new THREE.ConeGeometry(18,65,4),hullLight);fin.rotation.z=side*.35;fin.position.set(side*43,13,64);ship.add(fin);const nav=new THREE.PointLight(side>0?0x3ecfff:0xff5d67,2.2,42);nav.position.set(side*65,5,48);ship.add(nav);}
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(30,5,26),shipGlow);bridge.position.set(0,28,-34);ship.add(bridge);
  ship.scale.setScalar(1.3);hq.add(ship);hq.userData.mothership=ship;ship.updateMatrixWorld(true);
@@ -1673,7 +1691,7 @@ if(reactorCore){const floatY=29+Math.sin(enemyNow*.00125)*.55;const pulse=1+Math
   const ship=personalHQGroup.userData.mothership;ship.updateMatrixWorld(true);
   const local=ship.worldToLocal(player.position.clone()),previous=ship.userData.lastPlayerLocal;
   const inDoor=Math.abs(local.z)<10.5;
-  if(!ship.userData.playerInside&&previous&&previous.x<=-44&&local.x>-44&&inDoor)ship.userData.playerInside=true;
+  if(!ship.userData.playerInside&&previous&&previous.x<=-44&&local.x>-44&&inDoor){ship.userData.playerInside=true;ship.userData.lastPlayerLocal=local.clone();}
   if(ship.userData.playerInside){
    if(local.x<-44&&inDoor){ship.userData.playerInside=false;}
    else{
